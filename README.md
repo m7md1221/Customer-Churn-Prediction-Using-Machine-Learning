@@ -4,6 +4,8 @@ A machine learning pipeline that predicts customer churn on the **Telco Customer
 
 ---
 
+![Comparison of the two models](5_model_comparison.png)
+
 ## Project Structure
 
 ```
@@ -132,17 +134,15 @@ pip install pandas numpy matplotlib seaborn scikit-learn
 
 ## How to Run
 
-Open PowerShell, then run:
-
-```powershell
-$env:PYTHONUTF8=1; Set-Location "C:\Users\dell\Downloads\Customer Churn Prediction Using Machine Learning"; py churn_ml_modeling.py
-```
-
-Or if you are already inside the project folder:
+From the project folder, in PowerShell:
 
 ```powershell
 $env:PYTHONUTF8=1; py churn_ml_modeling.py
 ```
+
+On macOS or Linux, run `python3 churn_ml_modeling.py`.
+
+Each chart opens in a window. Close it to continue, or set `MPLBACKEND=Agg` to only save the files.
 
 > `PYTHONUTF8=1` is required on Windows to correctly render box-drawing characters in the console output.
 
@@ -167,3 +167,12 @@ $env:PYTHONUTF8=1; py churn_ml_modeling.py
 
 ---
 
+## Limits
+
+- About 73% of the customers did not churn, so always answering "No" already gives about 73% accuracy. Recall shows better than accuracy how many leaving customers the models find.
+- The best 10 features are chosen from all rows before the train/test split, so the test scores may be slightly too good.
+
+## Team
+
+- [m7md1221](https://github.com/m7md1221) (Mohammad Dawabsheh)
+- [maryam1-m](https://github.com/maryam1-m)
